@@ -28,7 +28,7 @@ const SEED_USER = {
   tipoConta: 'doador',
   cidade: 'São Paulo, SP',
   senha: 'teste123',
-  membroDesde: '2025',
+  membroDesde: '2026',
   totalDoacoes: 0,
   isAdmin: false,
 };

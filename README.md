@@ -1,52 +1,136 @@
 # Solidariza+
 
-Aplicativo mobile de doação de alimentos desenvolvido com **React Native + Expo SDK 54**.  
-Conecta doadores, receptores e ONGs em um catálogo local com autenticação e armazenamento persistente.
+**Solidariza+** é um aplicativo mobile desenvolvido como projeto acadêmico de extensão, com o objetivo de apoiar a organização de ações solidárias por meio da tecnologia e da análise de dados.
+
+A proposta do projeto é conectar **doadores**, **receptores** e **ONGs**, facilitando o cadastro, a busca e a visualização de pessoas, instituições e estabelecimentos que participam de campanhas de doação.
+
+O projeto foi desenvolvido inicialmente como um protótipo funcional utilizando **React Native com Expo**, com armazenamento local para simular o funcionamento da aplicação antes da integração com um backend real.
 
 ---
 
-## Como rodar
+## Objetivo do projeto
 
-**Pré-requisito:** Node.js 20 LTS e npm.
+O principal objetivo do Solidariza+ é reduzir a desorganização no processo de doações, centralizando informações que normalmente ficam espalhadas em conversas de WhatsApp, anotações manuais ou planilhas simples.
+
+Com o aplicativo, busca-se facilitar:
+
+- A identificação de doadores disponíveis;
+- O cadastro de receptores e comunidades que precisam de apoio;
+- A visualização de ONGs e instituições sociais;
+- A localização de pontos de coleta;
+- A organização de dados para apoiar decisões em ações solidárias.
+
+---
+
+## Contexto acadêmico
+
+Este projeto foi desenvolvido para fins acadêmicos no curso de **Sistemas de Informação**, dentro da proposta de atividade extensionista voltada à aplicação prática de tecnologia e análise de dados em uma demanda social.
+
+A solução busca demonstrar como ferramentas digitais podem contribuir para melhorar a comunicação entre pessoas que desejam doar e pessoas ou instituições que necessitam de apoio.
+
+---
+
+## Tecnologias utilizadas
+
+- React Native
+- Expo SDK 54
+- JavaScript
+- AsyncStorage
+- React Navigation
+- Node.js
+- npm
+
+Futuramente, o projeto poderá ser integrado a um backend desenvolvido em **Django**, permitindo armazenamento em banco de dados real, autenticação via API e análise mais completa das informações cadastradas.
+
+---
+
+## Funcionalidades principais
+
+- Tela de login com usuários de demonstração;
+- Cadastro de novos usuários;
+- Separação de perfis por tipo: Doador, Receptor e ONG;
+- Catálogo com abas para doadores, receptores e instituições;
+- Busca por nome, cidade ou tipo;
+- Tela de detalhes dos participantes;
+- Perfil do usuário logado;
+- Edição de dados básicos do perfil;
+- Listagem de pontos de coleta;
+- Área administrativa para gerenciamento local de usuários;
+- Armazenamento local dos dados utilizando AsyncStorage.
+
+---
+
+## Telas do protótipo
+
+O aplicativo possui telas que representam o fluxo inicial da solução:
+
+- Login e criação de conta;
+- Catálogo de doadores;
+- Catálogo de receptores;
+- Catálogo de ONGs;
+- Perfil do usuário;
+- Pontos de coleta;
+- Área administrativa.
+
+Essas telas serão utilizadas como evidências do desenvolvimento do protótipo na documentação do projeto de extensão.
+
+---
+
+## Como rodar o projeto
+
+### Pré-requisitos
+
+Antes de iniciar, é necessário ter instalado:
+
+- Node.js 20 LTS ou superior;
+- npm;
+- Expo Go no celular, caso deseje testar em dispositivo físico.
+
+### Instalação
 
 ```bash
 cd Solidariza+
 npm install --legacy-peer-deps
+```
 
-# Rodar no navegador (Web)
+### Rodar no navegador
+
+```bash
 npx expo start --web --clear
+```
 
-# Rodar no celular (instale Expo Go no iOS/Android e escaneie o QR)
+### Rodar no celular
+
+```bash
 npx expo start
 ```
 
-**Porta padrão:** `http://localhost:8081`  
-**Expo DevTools:** `http://localhost:8081` (abre automaticamente no navegador)
+Depois, escaneie o QR Code com o aplicativo **Expo Go**.
 
 ---
 
-## Credenciais de acesso (demo)
+## Credenciais de demonstração
 
-| Perfil        | E-mail                       | Senha     |
-|---------------|------------------------------|-----------|
-| Usuário demo  | usuarioteste@Solidariza+.com     | teste123  |
-| Administrador | admin@Solidariza+.com            | admin123  |
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Usuário demo | usuarioteste@Solidariza+.com | teste123 |
+| Administrador | admin@Solidariza+.com | admin123 |
 
-O usuário admin acessa a seção **Administrador** no perfil, onde pode listar, criar e excluir usuários do banco local.
+O usuário administrador possui acesso à área de gerenciamento de usuários dentro do perfil.
 
 ---
 
-## Estrutura de arquivos
+## Estrutura do projeto
 
-```
+```bash
 Solidariza+/
-├── App.js                          # Ponto de entrada
+├── App.js
 ├── assets/
-│   └── icon.svg                    # Ícone do app (converter para PNG 1024×1024)
+│   └── icon.svg
 └── src/
     ├── navigation/
-    │   └── AppNavigator.js         # Todas as rotas (Stack Navigator)
-    ├── screens/                    # Uma tela por arquivo
+    │   └── AppNavigator.js
+    ├── screens/
     │   ├── LoginScreen.js
     │   ├── CadastroScreen.js
     │   ├── CatalogoScreen.js
@@ -58,148 +142,97 @@ Solidariza+/
     │   ├── AdminUsuariosScreen.js
     │   └── AdminCriarUsuarioScreen.js
     ├── components/
-    │   └── CardCatalogo.js         # Card reutilizável do catálogo
+    │   └── CardCatalogo.js
     ├── data/
-    │   └── mockData.js             # Dados estáticos (substituir por API)
+    │   └── mockData.js
     ├── services/
-    │   └── db.js                   # CRUD local via AsyncStorage
+    │   └── db.js
     └── theme/
-        └── index.js                # Cores, raios e sombras centralizados
+        └── index.js
 ```
 
 ---
 
-## Telas e responsabilidades
+## Organização dos dados
 
-### `LoginScreen` — rota `Login`
-Autenticação local. Chama `findByEmail()` + compara senha. Em produção: `POST /auth/login`.  
-Após login chama `setSession(user)` e navega para `Catalogo` via `navigation.replace`.
+Nesta versão inicial, os dados são simulados e armazenados localmente com **AsyncStorage**. Essa estrutura permite testar o funcionamento do aplicativo sem depender de servidor externo.
 
-### `CadastroScreen` — rota `Cadastro`
-Cadastro de novos usuários. Chama `createUser(data)`.  
-Tipo de conta selecionado primeiro (Doador / Receptor / ONG) — campo CPF/CNPJ adapta conforme o tipo.  
-Em produção: `POST /auth/cadastro`.
+Os dados principais do projeto envolvem:
 
-### `CatalogoScreen` — rota `Catalogo`
-Catálogo com 3 abas (Doadores / Receptores / ONGs). Busca em tempo real com `useMemo`.  
-Dados vêm de `mockData.js`. Em produção: `GET /api/doadores`, `/api/receptores`, `/api/ongs`.
+- Usuários cadastrados;
+- Tipo de conta: doador, receptor ou ONG;
+- Cidade;
+- Contatos;
+- Itens ou necessidades;
+- Pontos de coleta;
+- Sessão do usuário logado.
 
-### `DetalheScreen` — rotas `DoadorDetalhe`, `ReceptorDetalhe`, `ONGDetalhe`
-Tela de detalhe reutilizável. Recebe `{ item, tipo }` via `route.params`.  
-Cor do cabeçalho e CTA variam conforme o tipo.
-
-### `PerfilScreen` — rota `Perfil`
-Perfil do usuário logado (carregado via `getSession()`). Recarrega com `useFocusEffect`.  
-Seção **ADMINISTRADOR** visível apenas se `usuario.isAdmin === true`.
-
-### `EditarPerfilScreen` — rota `EditarPerfil`
-CRUD de dados do perfil: nome, e-mail, telefone, cidade. Troca de senha com verificação da senha atual.  
-Exclusão de conta com confirmação. Salva via `updateUser()` + `setSession()`.
-
-### `PontosColetaScreen` — rota `PontosColeta`
-Lista de pontos de coleta com mapa estático (OpenStreetMap via Wikimedia).  
-Toque no card abre detalhe com botão para Google Maps.
-
-### `AdminUsuariosScreen` — rota `AdminUsuarios`
-Lista todos os usuários do banco local (`listUsers()`). Permite excluir individualmente ou limpar tudo.  
-Botão **+** no header navega para `AdminCriarUsuario`.
-
-### `AdminCriarUsuarioScreen` — rota `AdminCriarUsuario`
-Formulário admin para criar usuário diretamente no banco local. Chama `createUser()`.
-
-### `TermosScreen` — rota `Termos`
-Termos de uso estáticos. Acessível no cadastro e no menu do perfil.
+Essas informações poderão ser utilizadas futuramente para gerar indicadores, como quantidade de doadores cadastrados, tipos de doações mais frequentes, regiões com maior necessidade e instituições mais ativas.
 
 ---
 
-## Banco de dados local (`src/services/db.js`)
+## Possível integração com backend
 
-Usa `@react-native-async-storage/async-storage` para persistência no dispositivo.  
-Os dados **não são perdidos** ao reiniciar o Metro — só somem se o cache do app/navegador for limpo.
+A próxima etapa prevista é substituir o banco local por uma API real desenvolvida em **Django**.
 
-| Função          | Descrição                                          |
-|-----------------|----------------------------------------------------|
-| `createUser`    | Cria usuário (lança erro se e-mail duplicado)       |
-| `findByEmail`   | Busca usuário por e-mail (usado no login)           |
-| `updateUser`    | Atualiza campos do usuário por ID                  |
-| `deleteUser`    | Remove usuário por ID                              |
-| `setSession`    | Salva usuário logado no AsyncStorage               |
-| `getSession`    | Retorna usuário da sessão atual (ou null)          |
-| `clearSession`  | Encerra sessão (logout)                            |
-| `listUsers`     | Lista todos os usuários (uso admin)                |
-| `clearDatabase` | Apaga tudo — usuários + sessão                     |
+Rotas planejadas:
 
-**Chaves AsyncStorage:** `@Solidariza+:users` e `@Solidariza+:session`
+```bash
+POST   /auth/login
+POST   /auth/cadastro
+
+GET    /api/usuarios
+POST   /api/usuarios
+PUT    /api/usuarios/:id
+DELETE /api/usuarios/:id
+
+GET    /api/doadores
+GET    /api/receptores
+GET    /api/ongs
+GET    /api/pontos-coleta
+```
+
+Com essa integração, o Solidariza+ poderá armazenar dados em banco de dados real, permitir autenticação segura e gerar relatórios para análise das ações solidárias.
 
 ---
 
-## Integração com backend real
+## Relação com análise de dados
 
-Substitua as chamadas ao `db.js` pelas chamadas HTTP abaixo. O front está preparado — basta trocar as funções.
+O Solidariza+ não tem apenas a função de exibir informações. A proposta também envolve organizar dados que possam apoiar decisões em campanhas sociais.
 
-### Auth
+Exemplos de análises possíveis:
 
-```
-POST   /auth/login           { email, senha }           → { token, user }
-POST   /auth/cadastro        { nome, email, cpf/cnpj,
-                               telefone, senha,
-                               tipoConta, cidade }       → { id }
-```
+- Quais itens são mais solicitados;
+- Quais doadores aparecem com mais frequência;
+- Quais regiões possuem maior demanda;
+- Quantas instituições estão cadastradas;
+- Quais tipos de doações são mais comuns;
+- Quais pontos de coleta são mais utilizados.
 
-### Usuários
-
-```
-GET    /api/usuarios         (admin only)               → User[]
-POST   /api/usuarios         { ...dados }               → User
-PUT    /api/usuarios/:id     { ...campos }              → User
-DELETE /api/usuarios/:id                                → 204
-```
-
-### Catálogo
-
-```
-GET    /api/doadores         ?busca=&cidade=            → Doador[]
-GET    /api/receptores       ?busca=&cidade=            → Receptor[]
-GET    /api/ongs             ?busca=                    → ONG[]
-```
-
-### Pontos de coleta
-
-```
-GET    /api/pontos-coleta    ?lat=&lng=&raio=           → PontoColeta[]
-```
-
-### Estrutura esperada de `User`
-
-```json
-{
-  "id": "string",
-  "nome": "string",
-  "email": "string",
-  "tipoConta": "doador | receptor | ong",
-  "cpf": "string",
-  "cnpj": "string",
-  "telefone": "string",
-  "cidade": "string",
-  "membroDesde": "string (ano)",
-  "totalDoacoes": 0,
-  "isAdmin": false
-}
-```
+Essas informações podem ajudar voluntários, líderes comunitários e instituições sociais a planejarem melhor suas ações.
 
 ---
 
-## Ícone do app
+## Finalidade do projeto
 
-O arquivo `assets/icon.svg` contém o ícone oficial do Solidariza+ (fundo verde + garfo e coração brancos).  
-Para gerar o `icon.png` usado pelo Expo, converta o SVG para PNG **1024×1024 px** usando:
+Este projeto tem finalidade acadêmica e extensionista. Ele foi criado como protótipo para demonstrar como a tecnologia pode contribuir com a organização de doações e com a aproximação entre doadores, receptores e instituições sociais.
 
-- [svgtopng.com](https://svgtopng.com) — online, gratuito
-- Inkscape: `inkscape icon.svg --export-png=icon.png --export-width=1024`
-- ImageMagick: `magick icon.svg -resize 1024x1024 icon.png`
-
-Substitua os arquivos em `assets/`: `icon.png`, `adaptive-icon.png` e `splash-icon.png`.
+O Solidariza+ ainda não representa uma aplicação comercial finalizada, mas sim uma solução inicial que poderá ser evoluída com backend, banco de dados real, autenticação segura e dashboards de análise.
 
 ---
 
-*Projeto acadêmico — Desenvolvimento Mobile Android 2025*
+## Autor
+
+Projeto desenvolvido por estudante de **Sistemas de Informação** como parte de uma atividade acadêmica de extensão.
+
+---
+
+## Status do projeto
+
+Protótipo funcional em desenvolvimento.
+
+---
+
+## Licença
+
+Este projeto é de uso acadêmico e demonstrativo.

@@ -72,7 +72,7 @@ export default function TermosScreen({ navigation }) {
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
           <Text style={styles.headerTitulo}>Termos de Uso</Text>
-          <Text style={styles.headerSub}>Solidariza+ — Versão 1.0 · Maio de 2025</Text>
+          <Text style={styles.headerSub}>Solidariza+ — Versão 1.0 · Maio de 2026</Text>
         </View>
       </View>
 
@@ -93,7 +93,7 @@ export default function TermosScreen({ navigation }) {
 
         <View style={styles.rodape}>
           <Text style={styles.rodapeTexto}>
-            Última atualização: 01 de maio de 2025{'\n'}
+            Última atualização: 01 de maio de 2026{'\n'}
             Dúvidas? Entre em contato: legal@Solidariza+.com.br
           </Text>
         </View>
